@@ -8,6 +8,20 @@
       "when": 1780402820089,
       "tag": "0000_flawless_bushwacker",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1780406028947,
+      "tag": "0001_conscious_inhumans",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1780407344998,
+      "tag": "0002_mean_pandemic",
+      "breakpoints": true
     }
   ]
 }

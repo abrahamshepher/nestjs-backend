@@ -1,5 +1,4 @@
 import {
-  Body,
   Controller,
   Delete,
   Get,
@@ -7,14 +6,14 @@ import {
   HttpStatus,
   Param,
   ParseUUIDPipe,
-  Post,
-  UsePipes,
+  UseGuards,
 } from '@nestjs/common';
-import { ZodValidationPipe } from '../common/zod-validation.pipe';
-import { createUserSchema, type CreateUserDto } from './dto/create-user.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { UsersService } from './users.service';
 
+// Users are created through /auth/signup. These routes require a valid session.
 @Controller('users')
+@UseGuards(JwtAuthGuard)
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
@@ -25,13 +24,7 @@ export class UsersController {
 
   @Get(':id')
   findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.usersService.findOne(id);
-  }
-
-  @Post()
-  @UsePipes(new ZodValidationPipe(createUserSchema))
-  create(@Body() dto: CreateUserDto) {
-    return this.usersService.create(dto);
+    return this.usersService.getById(id);
   }
 
   @Delete(':id')
